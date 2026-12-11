@@ -1,13 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import { MapPin } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { setCookieChoice, useCookieChoice } from "@/lib/cookieConsent";
 
 // Carte Google Maps à chargement différé : l'iframe (lourde, ~1 Mo de scripts
 // Google) n'est injectée que lorsque la carte approche de l'écran. Avant ça,
 // on affiche un simple fond avec un repère - la page se charge donc beaucoup
-// plus vite.
+// plus vite. Google pouvant déposer des cookies, la carte ne s'affiche que si
+// le visiteur a accepté les cookies.
 export function LazyMap({ src, title, className }: { src: string; title: string; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const [load, setLoad] = useState(false);
+  const accepted = useCookieChoice() === "accept";
 
   useEffect(() => {
     const el = ref.current;
@@ -46,7 +50,20 @@ export function LazyMap({ src, title, className }: { src: string; title: string;
 
   return (
     <div ref={ref} className={className}>
-      {load ? (
+      {!accepted ? (
+        <div className="flex h-full w-full items-center justify-center bg-secondary p-6">
+          <div className="flex max-w-xs flex-col items-center gap-3 text-center text-muted-foreground">
+            <MapPin className="h-8 w-8 text-energy" />
+            <p className="text-sm">
+              La carte est fournie par Google Maps, qui peut déposer des cookies. Elle s'affiche seulement si vous les
+              acceptez.
+            </p>
+            <Button variant="energy" size="sm" onClick={() => setCookieChoice("accept")}>
+              Accepter et afficher la carte
+            </Button>
+          </div>
+        </div>
+      ) : load ? (
         <iframe
           title={title}
           src={src}

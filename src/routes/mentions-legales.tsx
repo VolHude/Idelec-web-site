@@ -19,7 +19,7 @@ function MentionsLegales() {
     <SiteLayout>
       <section className="mx-auto max-w-3xl px-6 py-20">
         <h1 className="font-display text-4xl font-extrabold text-brand-dark">Mentions légales</h1>
-        <p className="mt-4 text-sm text-muted-foreground">Dernière mise à jour : 10 juin 2026.</p>
+        <p className="mt-4 text-sm text-muted-foreground">Dernière mise à jour : 11 décembre 2026.</p>
 
         <div className="mt-10 space-y-8 text-muted-foreground leading-relaxed">
           <div>
@@ -48,8 +48,9 @@ function MentionsLegales() {
           <div>
             <h2 className="text-xl font-bold text-brand-dark">2. Hébergement</h2>
             <p className="mt-3">
-              Le site est hébergé par <strong className="text-foreground">1&1 IONOS SARL</strong> (SIRET : 431 303 775 00016),
-              dont le siège social est situé : 7 Place de la Gare, 57200 Sarreguemines, France. Téléphone : 0970 808 911.
+              Le site est hébergé par <strong className="text-foreground">Railway Corporation</strong>, dont le siège est
+              situé : 548 Market St, Suite 68956, San Francisco, CA 94104, États-Unis. Téléphone : +1 415 707 7675.
+              Email : team@railway.com.
             </p>
           </div>
 

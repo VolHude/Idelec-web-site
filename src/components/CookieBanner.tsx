@@ -1,23 +1,23 @@
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Cookie } from "lucide-react";
-
-const KEY = "idelec-cookies";
+import { onOpenCookieSettings, setCookieChoice, useCookieChoice, type CookieChoice } from "@/lib/cookieConsent";
 
 export function CookieBanner() {
-  const [show, setShow] = useState(false);
+  const choice = useCookieChoice();
+  const [mounted, setMounted] = useState(false);
+  const [reopened, setReopened] = useState(false);
 
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!localStorage.getItem(KEY)) setShow(true);
-  }, []);
+  useEffect(() => setMounted(true), []);
+  useEffect(() => onOpenCookieSettings(() => setReopened(true)), []);
 
-  function decide(v: "accept" | "refuse") {
-    localStorage.setItem(KEY, v);
-    setShow(false);
+  function decide(v: CookieChoice) {
+    setCookieChoice(v);
+    setReopened(false);
   }
 
-  if (!show) return null;
+  if (!mounted || (choice && !reopened)) return null;
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-6 md:max-w-md z-[60] animate-fade-up">
       <div className="bg-card border border-border rounded-2xl shadow-card p-5">
@@ -27,7 +27,16 @@ export function CookieBanner() {
           </div>
           <div className="text-sm text-foreground/80">
             <p className="font-semibold text-foreground mb-1">Respect de votre vie privée</p>
-            <p>Nous utilisons des cookies pour améliorer votre expérience. Vous pouvez accepter ou refuser.</p>
+            <p>
+              Nous utilisons des cookies uniquement pour afficher la carte Google Maps. Vous pouvez accepter ou refuser,
+              et changer d'avis à tout moment via « Gérer les cookies » en bas de page.{" "}
+              <Link to="/confidentialite" className="underline hover:text-energy">En savoir plus</Link>
+            </p>
+            {choice && (
+              <p className="mt-2 text-xs text-muted-foreground">
+                Choix actuel : cookies {choice === "accept" ? "acceptés" : "refusés"}.
+              </p>
+            )}
           </div>
         </div>
         <div className="mt-4 flex gap-2 justify-end">

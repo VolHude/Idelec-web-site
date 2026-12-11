@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { absoluteUrl } from "@/lib/site";
+import { openCookieSettings } from "@/lib/cookieConsent";
 
 function Section({ n, title, children }: { n: string; title: string; children: React.ReactNode }) {
   return (
@@ -28,7 +29,7 @@ function Confidentialite() {
     <SiteLayout>
       <section className="mx-auto max-w-3xl px-6 py-20">
         <h1 className="font-display text-4xl font-extrabold text-brand-dark">Politique de confidentialité</h1>
-        <p className="mt-4 text-sm text-muted-foreground">Dernière mise à jour : 10 juin 2026.</p>
+        <p className="mt-4 text-sm text-muted-foreground">Dernière mise à jour : 11 décembre 2026.</p>
 
         <div className="mt-10 space-y-8 text-muted-foreground leading-relaxed">
           <Section n="1" title="Préambule">
@@ -73,7 +74,7 @@ function Confidentialite() {
             <p>Le traitement de vos données personnelles repose sur les bases légales suivantes :</p>
             <ul className="list-disc pl-5 space-y-1">
               <li><strong className="text-foreground">Mesures précontractuelles :</strong> traitement de vos demandes de contact et de devis</li>
-              <li><strong className="text-foreground">Consentement :</strong> lorsque vous nous transmettez volontairement vos coordonnées via nos formulaires</li>
+              <li><strong className="text-foreground">Consentement :</strong> lorsque vous nous transmettez volontairement vos coordonnées via nos formulaires, et pour l'affichage de la carte Google Maps (cookies)</li>
               <li><strong className="text-foreground">Intérêt légitime :</strong> amélioration de nos services et sécurité du site</li>
               <li><strong className="text-foreground">Obligation légale :</strong> conservation des données comptables et fiscales</li>
             </ul>
@@ -83,7 +84,7 @@ function Confidentialite() {
             <p>Vos données personnelles sont conservées pendant la durée nécessaire aux finalités pour lesquelles elles ont été collectées :</p>
             <ul className="list-disc pl-5 space-y-1">
               <li>Données de contact : durée de la relation commerciale + 3 ans</li>
-              <li>Cookies : 13 mois maximum</li>
+              <li>Choix concernant les cookies : 6 mois, puis le bandeau vous est de nouveau proposé</li>
             </ul>
           </Section>
 
@@ -93,9 +94,10 @@ function Confidentialite() {
               sous-traitants techniques suivants, agissant pour notre compte et selon nos instructions :
             </p>
             <ul className="list-disc pl-5 space-y-1">
-              <li><strong className="text-foreground">Hébergeur :</strong> 1&1 IONOS SARL (SIRET : 431 303 775 00016) - hébergement du site</li>
+              <li><strong className="text-foreground">Hébergeur :</strong> Railway Corporation (États-Unis) - hébergement du site</li>
+              <li><strong className="text-foreground">Hostinger International Ltd (Chypre) :</strong> gestion du nom de domaine et de la messagerie info@idelec-sarl.fr, qui reçoit les demandes envoyées par les formulaires</li>
               <li><strong className="text-foreground">Web3Forms :</strong> acheminement et envoi par email des formulaires de contact et de prise de rendez-vous</li>
-              <li><strong className="text-foreground">Google :</strong> affichage de la carte de localisation (Google Maps)</li>
+              <li><strong className="text-foreground">Google :</strong> affichage de la carte de localisation (Google Maps), uniquement si vous acceptez les cookies</li>
             </ul>
             <p>Ces prestataires sont tenus par des obligations contractuelles de confidentialité et de sécurité conformément au RGPD.</p>
           </Section>
@@ -103,7 +105,7 @@ function Confidentialite() {
           <Section n="8" title="Transferts hors Union européenne">
             <p>
               Vos données sont principalement hébergées et traitées au sein de l'Union européenne. Certains sous-traitants
-              (notamment Web3Forms et Google) peuvent toutefois traiter des données en dehors de l'Union européenne. Dans ce
+              (notamment Railway, Web3Forms et Google) peuvent toutefois traiter des données en dehors de l'Union européenne. Dans ce
               cas, ces transferts ne sont effectués que dans le respect des garanties prévues par le RGPD (décision
               d'adéquation de la Commission européenne, clauses contractuelles types, ou consentement explicite).
             </p>
@@ -136,14 +138,27 @@ function Confidentialite() {
 
           <Section n="11" title="Cookies">
             <p>
-              Notre site utilise des cookies pour améliorer votre expérience de navigation (notamment via la carte Google
-              Maps présente sur la page Contact). Un cookie est un petit fichier texte stocké sur votre terminal lors de
-              votre visite.
+              Un cookie est un petit fichier texte stocké sur votre terminal lors de votre visite. Notre site n'utilise
+              aucun cookie de mesure d'audience ni de publicité. Il utilise uniquement :
             </p>
+            <ul className="list-disc pl-5 space-y-1">
+              <li>
+                <strong className="text-foreground">La mémorisation de votre choix :</strong> votre décision (accepter ou
+                refuser) est enregistrée dans votre navigateur pendant 6 mois. Ce stockage est nécessaire au
+                fonctionnement du bandeau et ne demande pas votre consentement.
+              </li>
+              <li>
+                <strong className="text-foreground">La carte Google Maps</strong> (pages Contact et Notre société) : Google
+                peut déposer ses propres cookies. La carte ne s'affiche que si vous avez accepté les cookies. Pour en
+                savoir plus, consultez la{" "}
+                <a href="https://policies.google.com/technologies/cookies?hl=fr" target="_blank" rel="noopener noreferrer" className="text-brand font-medium hover:text-energy">politique de Google relative aux cookies</a>.
+              </li>
+            </ul>
             <p>
-              Vous pouvez à tout moment accepter ou refuser les cookies via le bandeau prévu à cet effet, ou les désactiver
-              dans les paramètres de votre navigateur. La désactivation des cookies peut toutefois affecter certaines
-              fonctionnalités du site.
+              Vous pouvez modifier votre choix à tout moment en cliquant sur{" "}
+              <button type="button" onClick={openCookieSettings} className="text-brand font-medium hover:text-energy">Gérer les cookies</button>{" "}
+              (lien également présent en bas de chaque page). Si vous retirez votre accord, la carte n'est plus chargée ;
+              les cookies déjà déposés par Google peuvent être supprimés depuis les paramètres de votre navigateur.
             </p>
           </Section>
 
