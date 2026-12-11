@@ -11,6 +11,7 @@ import { z } from "zod";
 const schema = z.object({
   name: z.string().trim().min(2, "Nom requis").max(80),
   phone: z.string().trim().min(8, "Téléphone invalide").max(20),
+  email: z.string().trim().email("Email invalide").max(255),
   message: z.string().trim().max(500).optional(),
 });
 
@@ -25,6 +26,7 @@ export function RdvDialog({ children, variant = "energy" }: { children?: ReactNo
     const parsed = schema.safeParse({
       name: fd.get("name"),
       phone: fd.get("phone"),
+      email: fd.get("email"),
       message: fd.get("message"),
     });
     if (!parsed.success) {
@@ -37,6 +39,8 @@ export function RdvDialog({ children, variant = "energy" }: { children?: ReactNo
         {
           name: parsed.data.name,
           phone: parsed.data.phone,
+          email: parsed.data.email,
+          replyto: parsed.data.email,
           message: parsed.data.message ?? "(aucun message)",
         },
         "Nouvelle demande de RDV - site IDELEC",
@@ -69,6 +73,10 @@ export function RdvDialog({ children, variant = "energy" }: { children?: ReactNo
           <div className="space-y-2">
             <Label htmlFor="rdv-phone">Téléphone *</Label>
             <Input id="rdv-phone" name="phone" type="tel" required maxLength={20} placeholder="06 12 34 56 78" />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="rdv-email">Email *</Label>
+            <Input id="rdv-email" name="email" type="email" required maxLength={255} placeholder="jean.dupont@email.fr" />
           </div>
           <div className="space-y-2">
             <Label htmlFor="rdv-msg">Message</Label>
