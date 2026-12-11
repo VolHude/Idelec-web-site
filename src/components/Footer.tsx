@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { Logo } from "./Logo";
+import { openCookieSettings } from "@/lib/cookieConsent";
 
 export function Footer() {
   return (
@@ -36,6 +37,7 @@ export function Footer() {
           <ul className="space-y-2 text-sm text-brand-foreground/80">
             <li><Link to="/mentions-legales" className="hover:text-energy">Mentions légales</Link></li>
             <li><Link to="/confidentialite" className="hover:text-energy">Politique de confidentialité</Link></li>
+            <li><button type="button" onClick={openCookieSettings} className="text-left hover:text-energy">Gérer les cookies</button></li>
           </ul>
         </div>
       </div>
